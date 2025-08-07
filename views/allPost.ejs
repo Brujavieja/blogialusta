@@ -1,0 +1,25 @@
+<!-- KAIKKI POSTAUKSET -->
+<h1>Kaikki postaukset</h1>
+<h2><%= message %></h2>
+
+<% if (posts && posts.length > 0) { %>
+  <% posts.forEach(post => { %>
+    <div>
+      <h3><%= post.title %></h3>
+      <p><%= post.content %></p>
+      <form action="/delete/<%= post.id %>" method="POST" style="display:inline">
+        <button type="submit" onclick="return confirm('Haluatko varmasti poistaa postauksen?')">Poista</button>
+      </form>
+      <a href="/edit/<%= post.id %>">Muokkaa</a>
+      <hr>
+    </div>
+  <% }) %>
+<% } else { %>
+  <p>Ei vielä postauksia.</p>
+<% } %>
+
+<!-- PAINIKE NÄYTÄ KAIKKI -->
+<p><a href="/all-post">Näytä kaikki postaukset</a></p>
+
+
+

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muokkaa postausta</title>
+</head>
+<body>
+  <h1>Muokkaa postausta</h1>
+  <form action="/edit/<%= post.id %>" method="POST">
+    <input type="text" name="title" value="<%= post.title %>" required><br>
+    <textarea name="content" required><%= post.content %></textarea><br>
+    <button type="submit">Tallenna muutokset</button>
+  </form>
+  <p><a href="/all-post">Takaisin kaikkiin postauksiin</a></p>
+</body>
+</html>
